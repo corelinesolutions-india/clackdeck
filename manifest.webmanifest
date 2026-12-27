@@ -1,0 +1,26 @@
+{
+  "name": "Clackdeck — Typing Speed Test & Touch Typing Deck",
+  "short_name": "Clackdeck",
+  "description": "Free browser typing speed test with mechanical keycap deck, split-flap WPM readout, weak-key heatmap, and downloadable PNG result card.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#C5DDF0",
+  "theme_color": "#0B4F8A",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

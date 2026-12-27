@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Clackdeck">
+  <rect width="64" height="64" rx="14" fill="#C5DDF0"/>
+  <rect x="7" y="9" width="50" height="46" rx="10" fill="#17242F"/>
+  <rect x="11" y="11" width="42" height="36" rx="7" fill="#24384A" stroke="#5B7385" stroke-width="1.5"/>
+  <rect x="15" y="16" width="34" height="24" rx="4" fill="#17242F"/>
+  <line x1="15" y1="28" x2="49" y2="28" stroke="#0B4F8A" stroke-width="2"/>
+  <path d="M26 20h12v3h-9v10h9v3H26a3 3 0 0 1-3-3V23a3 3 0 0 1 3-3z" fill="#F4F8FA"/>
+  <rect x="20" y="49" width="24" height="3" rx="1.5" fill="#0B4F8A"/>
+</svg>
