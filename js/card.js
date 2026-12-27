@@ -67,7 +67,7 @@ export async function renderResultCardCanvas(canvas, result) {
   // 3 Split-Flap Departure Readout Tiles
   const tiles = [
     { label: "NET WPM", value: String(result.netWpm ?? 0), accent: true },
-    { label: "ACCURACY", value: `${Math.round(result.accuracy ?? 100)}%`, accent: false },
+    { label: "ACCURACY", value: (result.accuracy ?? 100) === 100 ? "100%" : `${Number(result.accuracy).toFixed(1)}%`, accent: false },
     { label: "RAW WPM", value: String(result.rawWpm ?? result.netWpm ?? 0), accent: false },
   ];
 

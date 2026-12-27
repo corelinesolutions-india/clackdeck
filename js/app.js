@@ -138,8 +138,12 @@ function initDeck(appEl) {
   }
 
   // Apply share hash if present (never writes to localStorage)
-  const hashDecoded = decodeShareHash(window.location.hash);
-  if (hashDecoded.present) {
+  function applyShareHash(shouldReset = false) {
+    const hashDecoded = decodeShareHash(window.location.hash);
+    if (!hashDecoded.present) {
+      if (hashNotice) hashNotice.hidden = true;
+      return;
+    }
     if (hashDecoded.ok && hashDecoded.config) {
       state.durationSec = hashDecoded.config.durationSec;
       state.mode = hashDecoded.config.mode;
@@ -148,11 +152,14 @@ function initDeck(appEl) {
         hashNotice.textContent = "Loaded shared test setup.";
         hashNotice.hidden = false;
       }
+      if (shouldReset) resetTest({ nextSeed: false });
     } else if (hashNotice) {
       hashNotice.textContent = hashDecoded.error;
       hashNotice.hidden = false;
     }
   }
+  applyShareHash(false);
+  window.addEventListener("hashchange", () => applyShareHash(true));
 
   // Read existing storage (read-only on load; 0 writes!)
   let stored = readStorage();
@@ -310,7 +317,7 @@ function initDeck(appEl) {
       elapsedMs,
     });
     setFlap(flapWpm, String(m.netWpm));
-    setFlap(flapAcc, `${Math.round(m.accuracy)}%`);
+    setFlap(flapAcc, m.accuracy === 100 ? "100%" : `${m.accuracy.toFixed(1)}%`);
     if (state.mode === "timed") {
       const remaining = Math.max(0, state.durationSec - elapsedMs / 1000);
       setFlap(flapTime, formatTimeClock(remaining));
@@ -410,7 +417,7 @@ function initDeck(appEl) {
 
     // Update UI readouts & weak-key heatmap on the deck
     setFlap(flapWpm, String(result.netWpm));
-    setFlap(flapAcc, `${Math.round(result.accuracy)}%`);
+    setFlap(flapAcc, result.accuracy === 100 ? "100%" : `${result.accuracy.toFixed(1)}%`);
     if (state.mode === "timed") setFlap(flapTime, "0:00");
     applyHeatmap(map);
     updateNextKeyVisual();
